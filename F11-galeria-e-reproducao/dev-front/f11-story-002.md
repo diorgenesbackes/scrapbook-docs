@@ -1,0 +1,5 @@
+# Miniaturas e visualizador de fotos privadas
+
+A galeria mostra a miniatura autorizada ao lado de autoria e legenda. Abrir uma foto pelo botão ou teclado confirma primeiro o detalhe, solicita a concessão e exibe o JPEG na proporção original. Voltar recupera o filtro, a página e o foco no item. A falha na miniatura preserva o cartão e permite atualizar a página corrente. A expiração no visualizador oferece nova consulta por ação explícita. [Galeria S29](../../design-system/screens/S29.md) · [Visualizador S30](../../design-system/screens/S30.md)
+
+A abertura indica o horário do servidor e o cliente usa um relógio monotônico a partir dessa referência para calcular o vencimento. A autorização cancelada remove os endereços de imagem da interface e bloqueia respostas atrasadas. As imagens aceitam somente a origem de mídia configurada e usam `no-referrer`. A CSP da UI publicada limita as imagens à origem definida em `GALLERY_MEDIA_ORIGIN`. O laboratório pode usar uma origem HTTP de loopback com configuração explícita de desenvolvimento. [Operação da entrega privada](../dev-infra/f11-story-002.md)
