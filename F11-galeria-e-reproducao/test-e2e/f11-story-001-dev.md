@@ -10,3 +10,7 @@ O runner `DOCKER_CONTEXT=colima-scrapbook-f10-validation TMPDIR=/private/tmp pyt
 - A integração HTTP comprovou dois responsáveis, recusa de conta sem vínculo, fechamento por atualização real da política, vínculo removido na fixture, cursor alternado entre réplicas e confirmação tardia anterior à fronteira.
 
 Após a suíte, os filtros de rótulo Compose não encontraram contêineres, volumes ou redes do ensaio. A regressão de abertura da F03 foi exercitada pela jornada F11, e a suíte dedicada da F03 ficou fora desta rodada. O escopo é a primeira story, com estado das variantes nos dados sintéticos e sem entrega de bytes de foto, áudio ou vídeo. [Matriz de aceite](../spec.md#7-estratégia-de-testes)
+
+## Reteste após a correção do filtro
+
+O reteste fixou a UI no merge `3f20f50c108a7988e0f38b02a8948faf8e89a395` e repetiu `python3 -B event_gallery_stack.py --browser`. O caso HTTP/PostgreSQL passou em 28,460 s junto com as duas jornadas Chromium, em desktop de 320 px e Pixel 7 emulado, sem falhas ou skips. A jornada confirmou abertura e novo fechamento, filtro e paginação, estados de mídia e a recuperação de filtro e foco após revalidar o detalhe. O Vitest reproduziu e verificou a interação antes da primeira consulta. O runner removeu contêineres, volumes e rede do laboratório. [PR da correção](https://github.com/diorgenesbackes/scrapbook-ui/pull/13) · [Revisão](../code-review/f11-story-001.md)
