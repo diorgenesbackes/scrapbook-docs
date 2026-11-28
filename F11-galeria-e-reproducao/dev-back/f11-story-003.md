@@ -1,0 +1,5 @@
+# Concessão de playback privado
+
+O detalhe da galeria projeta estado e duração a partir da mesma variante usada por `POST /api/v1/events/{eventId}/gallery/{itemId}/media-access`. A requisição aceita `variant: playback` para áudio e vídeo. A validação combina o vínculo com o evento, a política de abertura antes e depois da consulta, o perfil ativo e a última tentativa concluída do MediaConvert. [Especificação](../spec.md) · [Cartão](https://trello.com/c/okE8qcyB)
+
+O resultado exige M4A/AAC ou MP4/H.264 no caminho de saída canônico da F10. A assinatura RSA SHA-256 cobre a versão exata do derivado e vence em até 120 s. As respostas usam `Cache-Control: no-store`. Uma variante indisponível retorna `409`, e a falta de assinador retorna `503`. A distribuição privada da F11-STORY-002 já encaminha a versão, restringe os prefixos e comporta pedidos Range. [Entrega privada](../dev-infra/f11-story-002.md) · [Validade de URLs no CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html)
